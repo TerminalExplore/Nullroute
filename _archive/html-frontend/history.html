@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nullroute — History</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .history-table-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    table.history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.history-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--dim);
+      padding-bottom: 8px;
+    }
+    table.history-table td {
+      padding: 5px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <div class="titlebar">
+      <span class="app-title">NULLROUTE</span>
+      <span class="titlebar-right">history</span>
+    </div>
+    <hr class="divider" />
+
+    <div class="glass-panel history-table-wrap" style="flex:1; display:flex; flex-direction:column; min-height:0;">
+      <div style="overflow-y:auto; flex:1;">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>when</th>
+              <th>file</th>
+              <th>total</th>
+              <th>alive</th>
+              <th>dead</th>
+              <th>avg ms</th>
+              <th>concurrency</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <button class="btn btn-solid-danger small" id="btn-clear">clear history</button>
+    </div>
+
+    <div class="hint">Esc/h — назад к настройкам</div>
+  </div>
+
+  <script src="history.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nullroute — Sources</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .src-table {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    #src-rows {
+      overflow-y: auto;
+      max-height: 120px;
+    }
+    .src-header-row, .src-row {
+      display: grid;
+      grid-template-columns: 1fr 90px 100px 80px;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+    }
+    .src-header-row span {
+      font-size: 11px;
+      color: var(--dim);
+    }
+    .src-row {
+      font-size: 12px;
+    }
+    .src-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .src-name-cell .name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      opacity: 0.9;
+    }
+    .src-found {
+      text-align: right;
+      color: var(--accent);
+    }
+    .totals-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .totals-row .value {
+      font-weight: 700;
+    }
+    .auto-refresh-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .interval-box {
+      width: 60px;
+      height: 18px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.06);
+      border: 0.5px solid var(--border-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stepper-btn {
+      width: 20px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.06);
+      border: 0.5px solid var(--border-dim);
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <div class="titlebar">
+      <span class="app-title">NULLROUTE</span>
+      <span class="titlebar-right" id="enabled-count">sources</span>
+    </div>
+    <hr class="divider" />
+
+    <div class="src-table">
+      <div class="src-header-row">
+        <span>source</span>
+        <span>type</span>
+        <span>last fetch</span>
+        <span style="text-align: right;">found</span>
+      </div>
+      <hr class="divider" />
+      <div id="src-rows"></div>
+    </div>
+
+    <hr class="divider" />
+    <div class="totals-row">
+      <span class="dim">total fetched</span>
+      <span class="value" id="total-fetched">0</span>
+    </div>
+    <div class="totals-row">
+      <span class="dim">unique after dedup</span>
+      <span class="value" style="color: var(--accent);" id="total-unique">0</span>
+    </div>
+
+    <hr class="divider" />
+    <div class="auto-refresh-row">
+      <div class="toggle" id="toggle-auto-refresh"><div class="knob"></div></div>
+      <span>auto-refresh</span>
+      <span style="margin-left: 8px;">every</span>
+      <div class="stepper-btn" id="btn-minus">-</div>
+      <div class="interval-box" id="interval-value">10 min</div>
+      <div class="stepper-btn" id="btn-plus">+</div>
+      <span class="dim" id="next-refresh" style="margin-left: 12px;">next: --:--</span>
+    </div>
+
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-solid-accent" id="btn-fetch" style="width: 140px;">fetch now</button>
+      <button class="btn" id="btn-telegram" style="width: 160px; background: rgba(41,169,234,0.15); color: var(--telegram);">telegram / mtproto</button>
+    </div>
+
+    <div id="error-msg" class="hint" style="color: var(--danger); display: none;"></div>
+
+    <div class="hint">space/click toggle &middot; f fetch now &middot; t telegram &middot; esc/s back</div>
+  </div>
+
+  <script src="sources.js"></script>
+</body>
+</html>

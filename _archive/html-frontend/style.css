@@ -1,0 +1,360 @@
+:root {
+  --bg: #0a0a0a;
+  --accent: #5DCAA5;
+  --danger: #E24B4A;
+  --warning: #EF9F27;
+  --info: #378ADD;
+  --purple: #7F77DD;
+  --telegram: #29A9EA;
+  --dim: rgba(255, 255, 255, 0.45);
+  --border-dim: rgba(255, 255, 255, 0.15);
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('assets/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('assets/fonts/JetBrainsMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'JetBrains Mono', monospace;
+  color: #fff;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 30px 20px;
+  height: 100%;
+}
+
+/* ---- header ---- */
+
+.titlebar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.titlebar-right {
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.titlebar-right .dot-live {
+  color: var(--warning);
+}
+
+hr.divider {
+  border: none;
+  border-top: 0.5px solid rgba(255, 255, 255, 0.12);
+  margin: 0;
+  width: 100%;
+}
+
+/* ---- glass panel ---- */
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 0.5px solid var(--border-dim);
+  border-radius: 10px;
+}
+
+/* ---- form fields ---- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.field-box {
+  height: 32px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 0.5px solid var(--border-dim);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 13px;
+  color: #fff;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.field:focus-within .field-box {
+  border: 1px solid var(--accent);
+  border-opacity: 0.9;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.field-box input {
+  background: none;
+  border: none;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+}
+
+.field-box .prompt {
+  color: var(--dim);
+  margin-right: 6px;
+}
+
+/* ---- buttons ---- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 20px;
+  border-radius: 4px;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.1s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn:active {
+  filter: brightness(0.94);
+}
+
+.btn-solid-accent {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn-solid-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-solid-accent.small,
+.btn-solid-danger.small {
+  height: 30px;
+  padding: 0 16px;
+}
+
+/* ---- badges ---- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.badge-api {
+  background: rgba(55, 138, 221, 0.15);
+  color: var(--info);
+}
+
+.badge-github {
+  background: rgba(127, 119, 221, 0.15);
+  color: var(--purple);
+}
+
+.badge-scrape {
+  background: rgba(239, 159, 39, 0.15);
+  color: var(--warning);
+}
+
+.badge-telegram {
+  background: rgba(41, 169, 234, 0.15);
+  color: var(--telegram);
+}
+
+/* ---- checkbox ---- */
+
+.checkbox {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 0.5px solid var(--border-dim);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+  font-size: 10px;
+  color: var(--bg);
+}
+
+.checkbox.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---- toggle switch ---- */
+
+.toggle {
+  width: 36px;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.1);
+  position: relative;
+  cursor: pointer;
+  flex: none;
+  transition: background 0.15s ease;
+}
+
+.toggle.on {
+  background: var(--accent);
+}
+
+.toggle .knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  transition: left 0.15s ease;
+}
+
+.toggle.on .knob {
+  left: 20px;
+}
+
+/* ---- tabs ---- */
+
+.tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tab {
+  height: 24px;
+  padding: 0 14px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.tab.active {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.tab:not(.active) {
+  background: rgba(255, 255, 255, 0.03);
+  border: 0.5px solid var(--border-dim);
+  color: var(--dim);
+}
+
+/* ---- progress bar ---- */
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.progress-track {
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--accent);
+  opacity: 0.85;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* ---- mini bars (sidebar anonymity) ---- */
+
+.mini-bar-track {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* ---- status/latency semantics (results table) ---- */
+
+.status-alive { color: var(--accent); font-weight: 700; }
+.status-dead { color: var(--danger); opacity: 0.7; }
+.status-checking { color: var(--warning); font-weight: 700; }
+
+.latency-fast { color: var(--accent); }
+.latency-medium { color: #fff; opacity: 0.8; }
+.latency-slow { color: var(--warning); }
+
+.dim { color: var(--dim); }
+
+/* ---- footer hint ---- */
+
+.hint {
+  font-size: 11px;
+  color: var(--dim);
+}

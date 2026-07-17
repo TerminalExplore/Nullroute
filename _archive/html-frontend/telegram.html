@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nullroute — Telegram</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .channel-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .channel-row .name {
+      flex: 1;
+    }
+    .remove-btn {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      background: rgba(226, 75, 74, 0.15);
+      color: var(--danger);
+      cursor: pointer;
+      flex: none;
+    }
+    #view-login, #view-connected {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    #channel-rows {
+      max-height: 100px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <div class="titlebar">
+      <span class="app-title">NULLROUTE</span>
+      <span class="titlebar-right">telegram / mtproto</span>
+    </div>
+    <hr class="divider" />
+
+    <div id="view-login" class="glass-panel" style="padding: 20px 24px; display: flex; flex-direction: column; gap: 16px;">
+      <div class="field">
+        <label>api id</label>
+        <div class="field-box"><span class="prompt">&gt;</span><input id="input-api-id" type="text" spellcheck="false" /></div>
+      </div>
+      <div class="field">
+        <label>api hash</label>
+        <div class="field-box"><span class="prompt">&gt;</span><input id="input-api-hash" type="text" spellcheck="false" /></div>
+      </div>
+      <div class="field">
+        <label>phone number</label>
+        <div class="field-box"><span class="prompt">&gt;</span><input id="input-phone" type="text" placeholder="+1 415 555 0132" spellcheck="false" /></div>
+      </div>
+      <div class="field" id="field-code" style="display:none;">
+        <label>code (sent via Telegram)</label>
+        <div class="field-box"><span class="prompt">&gt;</span><input id="input-code" type="text" spellcheck="false" /></div>
+      </div>
+      <div class="field" id="field-password" style="display:none;">
+        <label>2fa password</label>
+        <div class="field-box"><span class="prompt">&gt;</span><input id="input-password" type="password" spellcheck="false" /></div>
+      </div>
+      <div>
+        <button class="btn btn-solid-accent" id="btn-login-action" style="width: 180px;">send code</button>
+      </div>
+    </div>
+
+    <div id="view-connected" class="glass-panel" style="padding: 20px 24px; display: none; flex-direction: column; gap: 16px;">
+      <div class="hint" style="color: var(--accent);">connected to Telegram</div>
+
+      <div class="field">
+        <label>channels (scanned for tg://proxy links)</label>
+        <div id="channel-rows" style="display:flex; flex-direction:column; gap:6px;"></div>
+        <div class="field-box" style="margin-top: 6px;">
+          <span class="prompt">&gt;</span>
+          <input id="input-new-channel" type="text" placeholder="channel username, e.g. some_proxy_channel" spellcheck="false" />
+        </div>
+        <button class="btn btn-solid-accent small" id="btn-add-channel" style="width: 100px; margin-top: 4px;">add</button>
+      </div>
+
+      <div style="display:flex; gap: 10px; align-items:center;">
+        <button class="btn btn-solid-accent small" id="btn-fetch-mtproto">fetch mtproto proxies now</button>
+        <span class="hint" id="fetch-summary"></span>
+      </div>
+
+      <div>
+        <button class="btn btn-solid-danger small" id="btn-logout">log out</button>
+      </div>
+    </div>
+
+    <div id="error-msg" class="hint" style="color: var(--danger); display: none;"></div>
+
+    <div class="hint">Esc/s — назад к sources</div>
+  </div>
+
+  <script src="telegram.js"></script>
+</body>
+</html>

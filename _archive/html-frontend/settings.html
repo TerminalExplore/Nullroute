@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nullroute — Settings</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="screen">
+    <div class="titlebar">
+      <span class="app-title">NULLROUTE</span>
+      <span class="titlebar-right">settings</span>
+    </div>
+    <hr class="divider" />
+
+    <div class="glass-panel" style="padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; min-height: 0; overflow-y: auto;">
+      <div class="field" id="field-input">
+        <label>proxy list file(s) — comma or newline separated</label>
+        <div class="field-box">
+          <span class="prompt">&gt;</span>
+          <input id="input-file" type="text" value="proxy.txt" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="field" id="field-concurrency">
+        <label>concurrency</label>
+        <div class="field-box">
+          <span class="prompt">&gt;</span>
+          <input id="input-concurrency" type="text" value="50" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="field" id="field-timeout">
+        <label>timeout per proxy</label>
+        <div class="field-box">
+          <span class="prompt">&gt;</span>
+          <input id="input-timeout" type="text" value="8s" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="field" id="field-judges">
+        <label>judge endpoints</label>
+        <div id="judge-endpoints" style="display: flex; flex-direction: column; gap: 6px;"></div>
+      </div>
+
+      <div>
+        <button class="btn btn-solid-accent" id="btn-start" style="width: 180px;">start check</button>
+      </div>
+    </div>
+
+    <div id="error-msg" class="hint" style="color: var(--danger); display: none;"></div>
+
+    <div class="hint">tab focus field &middot; enter/click button &middot; s sources &middot; h history</div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

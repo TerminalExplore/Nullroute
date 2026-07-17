@@ -1,1 +1,12 @@
-venv
+/target
+/src-tauri/target
+/src-tauri/gen/schemas
+node_modules
+.idea
+.vscode
+
+# Runtime state, not source-controlled content — regenerated on first run /
+# each check.
+sources.yaml
+working.txt
+results.csv
