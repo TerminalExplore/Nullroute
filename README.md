@@ -1,4 +1,4 @@
-# NULLROUTE
+# NULLROUTE **β**
 
 <p align="left">
    <img src="https://img.shields.io/badge/Rust-2021-blue" alt="Rust Edition">
