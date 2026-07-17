@@ -24,6 +24,8 @@ cargo build --release    # release binary → target/release/nullroute.exe
 
 No Tauri CLI, no WebView2 runtime, no bundler — this is a single ordinary Rust binary.
 
+Pushing a version tag (`git tag v0.1.0 && git push origin v0.1.0`) triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds Windows, Linux, and macOS (Intel + Apple Silicon) binaries and attaches them to a GitHub Release.
+
 The app opens on a **Home** screen with two entry points (fetch from sources/Telegram, or check a local file); every other screen is reached through a **hover-expand sidebar** on the left (collapses to an icon strip, widens to show labels while the pointer is over it) — this sidebar is the only navigation in the app, there are no in-page back buttons. Six sidebar entries: **Home**, **Sources**, **Telegram**, **File Check**, **Results**, **History** (Sources and Telegram both open the same merged page).
 
 ### File Check screen
